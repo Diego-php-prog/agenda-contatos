@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agenda de contatos pessoal">
+    <title>Agenda de Contatos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+            <div class="logo">
+                <span class="logo-icone">A</span>
+                <div>
+                    <h1>Minha Agenda</h1>
+                    <p>Organize seus contatos</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="apresentacao">
+            <div>
+                <span class="subtitulo">GERENCIAMENTO PESSOAL</span>
+                <h2>Seus contatos em um só lugar.</h2>
+                <p>Cadastre, organize e encontre seus contatos facilmente.</p>
+            </div>
+        </section>
+
+        <section class="painel">
+
+            <div class="secao-titulo">
+                <div>
+                    <h2 id="tituloFormulario">Adicionar contato</h2>
+                    <p>Preencha as informações abaixo.</p>
+                </div>
+            </div>
+
+            <form id="formContato">
+
+                <input type="hidden" id="contatoId">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="nome">Nome completo *</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="Digite o nome"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone *</label>
+                        <input
+                            type="tel"
+                            id="telefone"
+                            placeholder="(88) 99999-9999"
+                            maxlength="20"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="exemplo@email.com"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="endereco">Endereço</label>
+                        <input
+                            type="text"
+                            id="endereco"
+                            placeholder="Cidade, estado ou endereço"
+                            maxlength="200"
+                        >
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="observacoes">Observações</label>
+                        <textarea
+                            id="observacoes"
+                            placeholder="Informações adicionais sobre o contato"
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="acoes-formulario">
+                    <button type="submit" id="btnSalvar" class="btn-principal">
+                        Salvar contato
+                    </button>
+
+                    <button type="button" id="btnCancelar" class="btn-secundario" hidden>
+                        Cancelar edição
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="secao-contatos">
+
+            <div class="secao-titulo contatos-titulo">
+                <div>
+                    <h2>Meus contatos</h2>
+                    <p>Consulte e gerencie seus registros.</p>
+                </div>
+
+                <span id="totalContatos" class="contador">0 contatos</span>
+            </div>
+
+            <div class="pesquisa">
+                <input
+                    type="search"
+                    id="pesquisa"
+                    placeholder="Pesquisar por nome, telefone ou e-mail..."
+                >
+            </div>
+
+            <div id="listaContatos" class="lista-contatos">
+                <p class="mensagem-vazia">Carregando contatos...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Agenda de Contatos | Projeto Acadêmico Full Stack</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

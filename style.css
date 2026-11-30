@@ -1,0 +1,307 @@
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f6fa;
+    color: #25263a;
+    line-height: 1.5;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* CABEÇALHO */
+.cabecalho {
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8ef;
+    padding: 18px 0;
+}
+
+.cabecalho-conteudo {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icone {
+    background: #6754d9;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo h1 {
+    font-size: 19px;
+}
+
+.logo p {
+    font-size: 13px;
+    color: #858597;
+}
+
+/* APRESENTAÇÃO */
+.apresentacao {
+    padding: 45px 0 30px;
+}
+
+.subtitulo {
+    color: #6754d9;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.apresentacao h2 {
+    font-size: 29px;
+    margin: 8px 0;
+}
+
+.apresentacao p {
+    color: #777789;
+    font-size: 14px;
+}
+
+/* PAINÉIS */
+.painel,
+.secao-contatos {
+    background: white;
+    padding: 28px;
+    border: 1px solid #e9e9ef;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.secao-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.secao-titulo h2 {
+    font-size: 19px;
+}
+
+.secao-titulo p {
+    color: #88889a;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* FORMULÁRIO */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo textarea,
+.pesquisa input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dedee8;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.pesquisa input:focus {
+    border-color: #6754d9;
+    box-shadow: 0 0 0 3px rgba(103, 84, 217, 0.10);
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.acoes-formulario {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-principal {
+    background: #6754d9;
+    color: white;
+}
+
+.btn-principal:hover {
+    background: #5140bd;
+}
+
+.btn-secundario {
+    background: #eeeeF4;
+    color: #44445a;
+}
+
+.btn-secundario:hover {
+    background: #dedee9;
+}
+
+/* LISTAGEM */
+.contador {
+    background: #eeeaff;
+    color: #6754d9;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pesquisa {
+    margin-bottom: 20px;
+}
+
+.lista-contatos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.cartao-contato {
+    border: 1px solid #e8e8ef;
+    border-radius: 10px;
+    padding: 20px;
+    background: #fff;
+}
+
+.cartao-contato h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.cartao-contato p {
+    color: #777789;
+    font-size: 13px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.acoes-contato {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.btn-editar {
+    background: #eeeaff;
+    color: #6754d9;
+    padding: 9px 14px;
+}
+
+.btn-excluir {
+    background: #ffeaea;
+    color: #d64242;
+    padding: 9px 14px;
+}
+
+.mensagem-vazia {
+    color: #88889a;
+    text-align: center;
+    padding: 30px;
+    grid-column: 1 / -1;
+}
+
+/* RODAPÉ */
+.rodape {
+    text-align: center;
+    padding: 25px;
+    color: #88889a;
+    font-size: 12px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 650px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .apresentacao {
+        padding: 30px 0 22px;
+    }
+
+    .apresentacao h2 {
+        font-size: 23px;
+    }
+
+    .painel,
+    .secao-contatos {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .lista-contatos {
+        grid-template-columns: 1fr;
+    }
+
+    .contatos-titulo {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .acoes-formulario {
+        flex-direction: column;
+    }
+
+    .acoes-formulario button {
+        width: 100%;
+    }
+}
