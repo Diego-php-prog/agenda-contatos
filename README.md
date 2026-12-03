@@ -44,7 +44,7 @@ Entre na pasta do projeto:
 cd agenda-contatos
 ```
 
-Substitua `URL_DO_REPOSITORIO` pelo endereço real do repositório no GitHub.
+Substitua `https://github.com/Diego-php-prog/agenda-contatos` pelo endereço real do repositório no GitHub.
 
 ### 2. Instalar as dependências
 
