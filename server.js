@@ -63,11 +63,23 @@ app.post('/api/contatos', async (req, res) => {
     try {
         const { nome, telefone, email, endereco, observacoes } = req.body;
 
-        if (!nome || !telefone || !email) {
-            return res.status(400).json({
-                mensagem: 'Nome, telefone e email são obrigatórios'
-            });
-        }
+        if (
+    !nome?.trim() ||
+    !telefone?.trim() ||
+    !email?.trim()
+) {
+    return res.status(400).json({
+        mensagem: 'Preencha nome, telefone e email.'
+    });
+}
+
+const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailValido.test(email.trim())) {
+    return res.status(400).json({
+        mensagem: 'Informe um endereço de email válido.'
+    });
+}
 
         const [resultado] = await db.query(
             `INSERT INTO contatos
@@ -99,11 +111,23 @@ app.put('/api/contatos/:id', async (req, res) => {
     try {
         const { nome, telefone, email, endereco, observacoes } = req.body;
 
-        if (!nome || !telefone || !email) {
-            return res.status(400).json({
-                mensagem: 'Nome, telefone e email são obrigatórios'
-            });
-        }
+        if (
+    !nome?.trim() ||
+    !telefone?.trim() ||
+    !email?.trim()
+) {
+    return res.status(400).json({
+        mensagem: 'Preencha nome, telefone e email.'
+    });
+}
+
+const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailValido.test(email.trim())) {
+    return res.status(400).json({
+        mensagem: 'Informe um endereço de email válido.'
+    });
+}
 
         const [resultado] = await db.query(
             `UPDATE contatos
