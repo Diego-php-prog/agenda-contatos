@@ -7,7 +7,6 @@ const db = require('./database');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Configurações
 app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
@@ -19,41 +18,19 @@ app.get('/api', (req, res) => {
     });
 });
 
-// Listar todos os contatos
+// Listar contatos
 app.get('/api/contatos', async (req, res) => {
     try {
         const [contatos] = await db.query(
             'SELECT * FROM contatos ORDER BY id DESC'
         );
 
-        res.status(200).json(contatos);
-    } catch (error) {
+        res.json(contatos);
+
+    } catch (erro) {
+        console.error(erro);
         res.status(500).json({
-            mensagem: 'Erro ao listar contatos',
-            erro: error.message
-        });
-    }
-});
-
-// Contato por ID
-app.get('/api/contatos/:id', async (req, res) => {
-    try {
-        const [contatos] = await db.query(
-            'SELECT * FROM contatos WHERE id = ?',
-            [req.params.id]
-        );
-
-        if (contatos.length === 0) {
-            return res.status(404).json({
-                mensagem: 'Contato não encontrado'
-            });
-        }
-
-        res.status(200).json(contatos[0]);
-    } catch (error) {
-        res.status(500).json({
-            mensagem: 'Erro ao buscar contato',
-            erro: error.message
+            mensagem: 'Erro ao listar contatos.'
         });
     }
 });
@@ -61,34 +38,28 @@ app.get('/api/contatos/:id', async (req, res) => {
 // Cadastrar contato
 app.post('/api/contatos', async (req, res) => {
     try {
-        const { nome, telefone, email, endereco, observacoes } = req.body;
+        const {
+            nome,
+            telefone,
+            email,
+            endereco,
+            observacoes
+        } = req.body;
 
-        if (
-    !nome?.trim() ||
-    !telefone?.trim() ||
-    !email?.trim()
-) {
-    return res.status(400).json({
-        mensagem: 'Preencha nome, telefone e email.'
-    });
-}
-
-const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-if (!emailValido.test(email.trim())) {
-    return res.status(400).json({
-        mensagem: 'Informe um endereço de email válido.'
-    });
-}
+        if (!nome || !telefone || !email) {
+            return res.status(400).json({
+                mensagem: 'Preencha nome, telefone e e-mail.'
+            });
+        }
 
         const [resultado] = await db.query(
             `INSERT INTO contatos
             (nome, telefone, email, endereco, observacoes)
             VALUES (?, ?, ?, ?, ?)`,
             [
-                nome.trim(),
-                telefone.trim(),
-                email.trim(),
+                nome,
+                telefone,
+                email,
                 endereco || null,
                 observacoes || null
             ]
@@ -98,110 +69,99 @@ if (!emailValido.test(email.trim())) {
             mensagem: 'Contato cadastrado com sucesso!',
             id: resultado.insertId
         });
-    } catch (error) {
+
+    } catch (erro) {
+        console.error(erro);
         res.status(500).json({
-            mensagem: 'Erro ao cadastrar contato',
-            erro: error.message
+            mensagem: 'Erro ao cadastrar contato.'
         });
     }
 });
 
-// Atualizar contato
+// Iniciar servidor
+app.listen(PORT, () => {
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
+});
+
+
+// Editar contato
 app.put('/api/contatos/:id', async (req, res) => {
     try {
-        const { nome, telefone, email, endereco, observacoes } = req.body;
+        const { id } = req.params;
 
-        if (
-    !nome?.trim() ||
-    !telefone?.trim() ||
-    !email?.trim()
-) {
-    return res.status(400).json({
-        mensagem: 'Preencha nome, telefone e email.'
-    });
-}
+        const {
+            nome,
+            telefone,
+            email,
+            endereco,
+            observacoes
+        } = req.body;
 
-const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-if (!emailValido.test(email.trim())) {
-    return res.status(400).json({
-        mensagem: 'Informe um endereço de email válido.'
-    });
-}
+        if (!nome || !telefone || !email) {
+            return res.status(400).json({
+                mensagem: 'Preencha nome, telefone e e-mail.'
+            });
+        }
 
         const [resultado] = await db.query(
             `UPDATE contatos
-            SET nome = ?, telefone = ?, email = ?,
-                endereco = ?, observacoes = ?
-            WHERE id = ?`,
+             SET nome = ?, telefone = ?, email = ?,
+                 endereco = ?, observacoes = ?
+             WHERE id = ?`,
             [
-                nome.trim(),
-                telefone.trim(),
-                email.trim(),
+                nome,
+                telefone,
+                email,
                 endereco || null,
                 observacoes || null,
-                req.params.id
+                id
             ]
         );
 
         if (resultado.affectedRows === 0) {
             return res.status(404).json({
-                mensagem: 'Contato não encontrado'
+                mensagem: 'Contato não encontrado.'
             });
         }
 
-        res.status(200).json({
+        res.json({
             mensagem: 'Contato atualizado com sucesso!'
         });
-    } catch (error) {
+
+    } catch (erro) {
+        console.error(erro);
         res.status(500).json({
-            mensagem: 'Erro ao atualizar contato',
-            erro: error.message
+            mensagem: 'Erro ao atualizar contato.'
         });
     }
 });
+
 
 // Excluir contato
 app.delete('/api/contatos/:id', async (req, res) => {
     try {
+        const { id } = req.params;
+
         const [resultado] = await db.query(
             'DELETE FROM contatos WHERE id = ?',
-            [req.params.id]
+            [id]
         );
 
         if (resultado.affectedRows === 0) {
             return res.status(404).json({
-                mensagem: 'Contato não encontrado'
+                mensagem: 'Contato não encontrado.'
             });
         }
 
-        res.status(200).json({
+        res.json({
             mensagem: 'Contato excluído com sucesso!'
         });
-    } catch (error) {
+
+    } catch (erro) {
+        console.error(erro);
         res.status(500).json({
-            mensagem: 'Erro ao excluir contato',
-            erro: error.message
+            mensagem: 'Erro ao excluir contato.'
         });
     }
 });
 
-// Inicialização do servidor
-async function iniciarServidor() {
-    try {
-        const conexao = await db.getConnection();
-
-        console.log('Banco de dados conectado com sucesso!');
-
-        conexao.release();
-
-        app.listen(PORT, () => {
-            console.log(`Servidor rodando em http://localhost:${PORT}`);
-        });
-    } catch (error) {
-        console.error('Erro ao conectar ao banco:', error.message);
-        process.exit(1);
-    }
-}
-
-iniciarServidor();
